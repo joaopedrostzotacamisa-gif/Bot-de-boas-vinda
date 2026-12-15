@@ -1,4 +1,7 @@
 
+
+
+
 import os
 from telegram import Update
 from telegram.ext import Application, CommandHandler, ContextTypes
@@ -11,13 +14,10 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     with open(caminho_foto, "rb") as foto:
         await update.effective_message.reply_photo(
             photo=foto,
-            caption="Olá! Seja bem-vindo(a)! ❤️"
+            caption="Olá! Seja muito bem-vindo(a)! ❤️"
         )
 
 app = Application.builder().token(TOKEN).build()
-
 app.add_handler(CommandHandler("start", start))
 
 app.run_polling()
-
-
