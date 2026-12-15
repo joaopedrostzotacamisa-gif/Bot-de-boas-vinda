@@ -14,7 +14,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
             )
     except FileNotFoundError:
         await update.effective_message.reply_text(
-            "Olá! Seja bem-vindo safadinho😈
+            "Olá! Seja bem-vindo(a)! 😈"
         )
 
 app = Application.builder().token(TOKEN).build()
