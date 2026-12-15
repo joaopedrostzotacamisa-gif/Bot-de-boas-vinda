@@ -1,31 +1,52 @@
 
 import os
+from pathlib import Path
+
 from telegram import Update
-from telegram.ext import Application, CommandHandler, ContextTypes
+from telegram.ext import (
+    Application,
+    CommandHandler,
+    ContextTypes
+)
 
 TOKEN = os.environ["BOT_TOKEN"]
 
+# Localização da imagem
+PASTA = Path(__file__).parent
+IMAGEM = PASTA / "welcome.png"
+
+
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    try:
-        with open("welcome.png", "rb") as foto:
+
+    mensagem = (
+        "Olá! Seja bem-vindo(a)! ❤️\n\n"
+        "É um prazer ter você por aqui!\n"
+        "Aproveite nosso espaço!"
+    )
+
+    if IMAGEM.exists():
+        with IMAGEM.open("rb") as foto:
             await update.effective_message.reply_photo(
                 photo=foto,
-                caption="Olá! Seja bem-vindo(a)! 🤖"
+                caption=mensagem
             )
-    except FileNotFoundError:
+    else:
         await update.effective_message.reply_text(
-            "Olá! Seja bem-vindo(a)! 😈"
+            "Não consegui encontrar a imagem welcome.png. "
+            "Verifique os arquivos do projeto."
         )
 
-app = Application.builder().token(TOKEN).build()
-app.add_handler(CommandHandler("start", start))
 
-port = int(os.environ.get("PORT", 10000))
-url = os.environ["RENDER_EXTERNAL_URL"]
+def main():
+    app = Application.builder().token(TOKEN).build()
 
-app.run_webhook(
-    listen="0.0.0.0",
-    port=port,
-    url_path=TOKEN,
-    webhook_url=f"{url}/{TOKEN}"
-)
+    app.add_handler(CommandHandler("start", start))
+
+    print("Bot iniciado com sucesso!")
+
+    app.run_polling()
+
+
+if __name__ == "__main__":
+    main()
+
